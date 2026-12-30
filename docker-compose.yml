@@ -1,0 +1,36 @@
+# ローカル検証専用(認証なし)。本番では使わないこと。
+#   Elasticsearchのみ : docker compose up -d
+#   Kibanaも追加      : docker compose --profile kibana up -d
+name: es-local
+
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.6.0
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    ports:
+      - "127.0.0.1:9200:9200"   # 自分のPCからだけ接続できる
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  kibana:
+    profiles: ["kibana"]        # --profile kibana を付けたときだけ起動
+    image: docker.elastic.co/kibana/kibana:9.6.0   # Elasticsearchと同じ版にする
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+      - I18N_LOCALE=ja-JP
+    ports:
+      - "127.0.0.1:5601:5601"
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+
+volumes:
+  esdata:

@@ -1,0 +1,8 @@
+{"index":{"_index":"access-log","_id":"a1"}}
+{"@timestamp":"2026-12-29T10:10:00+09:00","trace_id":"abc123","url":"/cart","status":500}
+{"index":{"_index":"app-log","_id":"p1"}}
+{"@timestamp":"2026-12-29T10:09:58+09:00","trace_id":"abc123","level":"INFO","message":"Loading cart for user 42"}
+{"index":{"_index":"app-log","_id":"p2"}}
+{"@timestamp":"2026-12-29T10:09:59+09:00","trace_id":"abc123","level":"WARN","message":"Database connection slow, retrying"}
+{"index":{"_index":"app-log","_id":"p3"}}
+{"@timestamp":"2026-12-29T10:10:00+09:00","trace_id":"abc123","level":"ERROR","message":"Database connection timeout after 30s"}
